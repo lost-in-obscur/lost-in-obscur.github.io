@@ -14,7 +14,8 @@
 
 body {
   min-height: 100vh;
-  background: #050505;
+  overflow: hidden;
+  background: #000000;
   color: #eee5e5;
   font-family: Georgia, serif;
   display: flex;
@@ -24,16 +25,65 @@ body {
   position: relative;
 }
 
-body::before {
-  content: "";
+/* Moving white smoke */
+.fog {
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(55px);
+  will-change: transform;
+}
+
+.fog-one {
+  background:
+    radial-gradient(ellipse at 20% 40%,
+      rgba(230,230,230,0.22), transparent 28%),
+    radial-gradient(ellipse at 75% 65%,
+      rgba(210,210,210,0.18), transparent 32%),
+    radial-gradient(ellipse at 50% 20%,
+      rgba(255,255,255,0.13), transparent 30%);
+  animation: smokeOne 22s ease-in-out infinite alternate;
+}
+
+.fog-two {
+  filter: blur(75px);
+  background:
+    radial-gradient(ellipse at 70% 30%,
+      rgba(235,235,235,0.20), transparent 35%),
+    radial-gradient(ellipse at 25% 75%,
+      rgba(190,190,190,0.17), transparent 35%),
+    radial-gradient(ellipse at 50% 55%,
+      rgba(255,255,255,0.12), transparent 40%);
+  animation: smokeTwo 30s ease-in-out infinite alternate;
+}
+
+.fog-three {
+  filter: blur(95px);
+  background:
+    radial-gradient(ellipse at 40% 50%,
+      rgba(220,220,220,0.12), transparent 40%),
+    radial-gradient(ellipse at 85% 20%,
+      rgba(255,255,255,0.12), transparent 35%);
+  animation: smokeThree 35s ease-in-out infinite alternate;
+}
+
+/* Deep black atmosphere */
+.shade {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.48);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 5%,
+    rgba(0,0,0,0.65) 100%
+  );
 }
 
 .container {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   padding: 30px;
   animation: appear 3s ease;
 }
@@ -60,25 +110,41 @@ h1 {
   margin: 0 auto 40px;
 }
 
+/* Blood red accent */
+.red {
+  color: #d01835;
+  text-shadow: 0 0 15px rgba(208,24,53,0.5);
+}
+
+/* Ajo button */
 button {
   background: transparent;
-  color: white;
+  color: #eee5e5;
   border: 1px solid #b18b91;
   padding: 14px 42px;
-  letter-spacing: 5px;
+  letter-spacing: 3px;
+  font-family: Georgia, serif;
+  font-size: 17px;
   cursor: pointer;
   transition: 0.5s;
 }
 
 button:hover {
+  color: white;
   background: #a52a36;
+  box-shadow: 0 0 25px rgba(165,42,54,0.4);
 }
 
+/* Hidden final message */
 #message {
   display: none;
   margin-top: 35px;
   line-height: 2;
-  animation: appear 2s ease;
+  font-size: 20px;
+  font-style: italic;
+  color: #eee5e5;
+  animation: appear 3s ease;
+  text-shadow: 0 0 15px rgba(255,255,255,0.25);
 }
 
 @keyframes appear {
@@ -91,10 +157,43 @@ button:hover {
     transform: translateY(0);
   }
 }
+
+@keyframes smokeOne {
+  0% {
+    transform: translate(-8%, -4%) scale(1);
+  }
+  100% {
+    transform: translate(8%, 5%) scale(1.2);
+  }
+}
+
+@keyframes smokeTwo {
+  0% {
+    transform: translate(7%, 5%) scale(1.1);
+  }
+  100% {
+    transform: translate(-8%, -6%) scale(1.25);
+  }
+}
+
+@keyframes smokeThree {
+  0% {
+    transform: translate(-4%, 7%) scale(1);
+  }
+  100% {
+    transform: translate(6%, -7%) scale(1.2);
+  }
+}
+
 </style>
 </head>
 
 <body>
+
+<div class="fog fog-one"></div>
+<div class="fog fog-two"></div>
+<div class="fog fog-three"></div>
+<div class="shade"></div>
 
 <div class="container">
 
@@ -103,15 +202,14 @@ button:hover {
   <h1>ꂑN THE END</h1>
 
   <div class="quote">
-    I keep the debt of what ꂑt cost,
+    I keep the debt of what <span class="red">ꂑt</span> cost,
     and carve a new ending in my name.
   </div>
 
-  <button onclick="enterWorld()">ENTER</button>
+  <button onclick="enterWorld()">Λ 𝖏𝖔</button>
 
   <div id="message">
-    <p>Some worlds are never meant to be found.</p>
-    <p>Welcome to the unwritten.</p>
+    <p>I'll meet you at the end.</p>
   </div>
 
 </div>
